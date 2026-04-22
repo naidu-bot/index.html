@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Buddi ❤️</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      color: #333;
+      margin-top: 60px;
+    }
+
+    h1 { font-size: 38px; }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yesBtn { background: #ff4d6d; color: white; }
+    #noBtn { background: #555; color: white; position: relative; }
+
+    img {
+      width: 220px;
+      border-radius: 15px;
+      margin: 10px;
+    }
+
+    /* Hearts */
+    .heart {
+      position: absolute;
+      color: red;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Popup */
+    #popup {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -20%);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1 id="typing"></h1>
+
+<img id="slideshow" src="https://via.placeholder.com/220">
+
+<h2>Will you be my Valentine, Buddi? 💘</h2>
+
+<button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+<button id="noBtn" onmouseover="moveButton()">No 😜</button>
+
+<!-- Love Letter Popup -->
+<div id="popup">
+  <h2>💌 For You Buddi</h2>
+  <p>
+    From the moment I met you, my life changed 💖<br>
+    You are my happiness, my smile, my everything 🥰<br>
+    Forever yours,<br><b>Nani ❤️</b>
+  </p>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Typing text
+  const text = "Hey Buddi 💖, it's Nani...";
+  let i = 0;
+  function typingEffect() {
+    if (i < text.length) {
+      document.getElementById("typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typingEffect, 100);
+    }
+  }
+  typingEffect();
+
+  // Slideshow
+  const images = [
+    "https://via.placeholder.com/220",
+    "https://via.placeholder.com/221",
+    "https://via.placeholder.com/222"
+  ];
+  let index = 0;
+  setInterval(() => {
+    index = (index + 1) % images.length;
+    document.getElementById("slideshow").src = images[index];
+  }, 2000);
+
+  // Yes clicked
+  function yesClicked() {
+    document.body.innerHTML = `
+      <h1>Yayyy Buddi!! ❤️😍</h1>
+      <h2>Nani loves you forever 💖</h2>
+      <canvas id="fireworks"></canvas>
+    `;
+    startFireworks();
+  }
+
+  // No button moves
+  function moveButton() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+  }
+
+  // Hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+
+  // Fireworks
+  function startFireworks() {
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function createFirework() {
+      for (let i = 0; i < 100; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          dx: (Math.random() - 0.5) * 10,
+          dy: (Math.random() - 0.5) * 10,
+          life: 100
+        });
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = "black";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+        ctx.fillStyle = "white";
+        ctx.fillRect(p.x, p.y, 2, 2);
+      });
+
+      particles = particles.filter(p => p.life > 0);
+      requestAnimationFrame(animate);
+    }
+
+    createFirework();
+    animate();
+  }
+
+  // Show popup after 5 sec
+  setTimeout(() => {
+    document.getElementById("popup").style.display = "block";
+  }, 5000);
+
+</script>
+
+</body>
+</html>
